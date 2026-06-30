@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메이플 채집 장사 계산기</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-본인의애드센스ID" crossorigin="anonymous"></script>
+    
+    <style>
+        :root { --bg: #f4f7f6; --card: #ffffff; --text: #333; --accent: #4a90e2; }
+        [data-theme="dark"] { --bg: #121212; --card: #1e1e1e; --text: #e0e0e0; }
+        
+        body { font-family: 'Pretendard', sans-serif; background: var(--bg); color: var(--text); padding: 20px; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
+        .card { width: 100%; max-width: 400px; background: var(--card); padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h2 { text-align: center; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; background: var(--card); color: var(--text); }
+        .result { margin-top: 20px; padding: 15px; background: #eef2f3; border-radius: 10px; color: #333; }
+        .ads-container { margin-top: 20px; width: 100%; max-width: 400px; min-height: 100px; border: 1px dashed #ccc; text-align: center; padding: 10px; }
+        button { cursor: pointer; padding: 8px 15px; border-radius: 5px; border: none; background: var(--accent); color: white; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <button onclick="toggleTheme()">테마 전환 🌓</button>
+    <h2>채집 장사 계산기</h2>
+    
+    <input type="number" id="sellPrice" placeholder="판매 가격 (메소)" oninput="calc()">
+    <input type="number" id="cost" placeholder="구매 재료비 (메소)" oninput="calc()">
+    <select id="feeRate" onchange="calc()">
+        <option value="0.05">일반 (5%)</option>
+        <option value="0.03">MVP / PC방 (3%)</option>
+    </select>
+
+    <div class="result">
+        <p>수수료 제외: <span id="netSale">0</span> 메소</p>
+        <p><strong>순수익: <span id="finalProfit">0</span> 메소</strong></p>
+        <small>* 보증금 2,000메소 포함</small>
+    </div>
+</div>
+
+<div class="ads-container">
+    <p style="font-size: 0.8em; color: #888;">광고 영역</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
+<script>
+    function toggleTheme() {
+        document.body.setAttribute('data-theme', document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function calc() {
+        const s = parseFloat(document.getElementById('sellPrice').value) || 0;
+        const c = parseFloat(document.getElementById('cost').value) || 0;
+        const f = parseFloat(document.getElementById('feeRate').value);
+        const deposit = 2000;
+
+        const netSale = s - (s * f);
+        const profit = netSale - c - deposit;
+
+        document.getElementById('netSale').innerText = Math.floor(netSale).toLocaleString();
+        document.getElementById('finalProfit').innerText = Math.floor(profit).toLocaleString();
+    }
+</script>
+
+</body>
+</html>
